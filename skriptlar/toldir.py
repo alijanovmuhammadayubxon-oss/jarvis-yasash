@@ -115,6 +115,8 @@ def main():
     p.add_argument("--uy", help="sinov uchun boshqa uy papkasi (vazifa yaratilmaydi)")
     p.add_argument("--vazifasiz", action="store_true", help="Task Scheduler ga tegmaslik")
     p.add_argument("--salom", action="store_true", help="egasiga birinchi xabarni yuborish")
+    p.add_argument("--majburiy", action="store_true",
+                   help="~/jarvis boshqa tizimga tegishli bo'lsa ham ustidan yozish (ehtiyot bo'ling)")
     a = p.parse_args()
 
     uy = os.path.abspath(a.uy) if a.uy else os.path.expanduser("~")
@@ -124,9 +126,24 @@ def main():
     if a.salom:
         return salom(J)
 
+    # Hech narsa yozishdan oldin: global sozlama o'qiladimi? O'qilmasa, ustidan yozib
+    # egasining boshqa sozlamalarini yo'qotmaslik uchun to'xtaymiz.
+    us_f = os.path.join(uy, ".claude", "settings.json")
+    us = rjson(us_f) if os.path.exists(us_f) else {}
+    if us is None or not isinstance(us, dict):
+        print("XATO: %s o'qilmadi (JSON buzuq). Uni tuzating, keyin qayta ishga tushiring." % us_f)
+        sys.exit(1)
+
     sozlama_f = os.path.join(J, "sozlama.json")
     eski = rjson(sozlama_f)
-    yangilash = eski is not None
+    bizniki = isinstance(eski, dict) and "repo" in eski and "versiya" in eski
+    if os.path.isdir(J) and os.listdir(J) and not bizniki and not a.majburiy:
+        # ~/jarvis bor, lekin bu paket o'rnatmagan: boshqa tizim (masalan, o'rnatuvchining o'z Jarvisi).
+        # Ustidan yozilsa uning loopi, sozlamasi va Task Scheduler vazifalari buziladi.
+        print("XATO: %s allaqachon bor va uni bu paket o'rnatmagan. Hech narsa o'zgartirilmadi.\n"
+              "Bu kompda boshqa Jarvis ishlayotgan bo'lishi mumkin. Ishonchingiz komil bo'lsa: --majburiy" % J)
+        sys.exit(1)
+    yangilash = bizniki
     if not yangilash and not (a.ega_ismi and a.ega_id and a.bot_token):
         print("XATO: yangi o'rnatish uchun --ega-ismi, --ega-id va --bot-token kerak.")
         sys.exit(1)
@@ -227,9 +244,7 @@ def main():
                 yangi += 1
     print("~/brain: %d ta yangi fayl, %d ta kod yangilandi, qolgani saqlandi" % (yangi, kod))
 
-    # ---- global sozlama: telegram plagini faqat Jarvis sessiyasida
-    us_f = os.path.join(uy, ".claude", "settings.json")
-    us = rjson(us_f, {}) or {}
+    # ---- global sozlama: telegram plagini faqat Jarvis sessiyasida (us yuqorida tekshirilgan)
     us.setdefault("enabledPlugins", {})[PLAGIN] = False
     us["skipDangerousModePermissionPrompt"] = True
     wjson(us_f, us)
@@ -244,6 +259,17 @@ def main():
     print("\nTAYYOR. Versiya %s. Jarvisni yoqish: schtasks /Run /TN JarvisWatch" % versiya)
 
 
+def keyingi(hhmm):
+    """Eng yaqin kelajakdagi HH:MM. O'tib ketgan vaqt berilsa, ertangi kun:
+    aks holda StartWhenAvailable vazifani o'rnatishdan darhol keyin ishga tushirib yuboradi."""
+    hozir = datetime.datetime.now()
+    h, m = [int(x) for x in hhmm.split(":")]
+    t = hozir.replace(hour=h, minute=m, second=0, microsecond=0)
+    if t <= hozir:
+        t += datetime.timedelta(days=1)
+    return t.strftime("%Y-%m-%dT%H:%M:%S")
+
+
 def vazifalar(J, s):
     foydalanuvchi = sid()
     bugun = datetime.date.today().isoformat()
@@ -252,8 +278,8 @@ def vazifalar(J, s):
         "USER_SID": foydalanuvchi,
         "JARVIS": xml_escape(J),
         "BOSHLANISH": bugun + "T00:00:00",
-        "BRIFING_BOSHI": "%sT%s:00" % (bugun, s.get("brifing_vaqti") or "08:00"),
-        "HISOBOT_BOSHI": "%sT%s:00" % (bugun, hisobot.get("vaqt") or "21:00"),
+        "BRIFING_BOSHI": keyingi(s.get("brifing_vaqti") or "08:00"),
+        "HISOBOT_BOSHI": keyingi(hisobot.get("vaqt") or "21:00"),
         "HISOBOT_YOQIQ": "true" if hisobot.get("yoqiq") else "false",
     }
     for nom in VAZIFALAR:

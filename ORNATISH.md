@@ -72,6 +72,8 @@ python "$env:USERPROFILE\jarvis-yasash\skriptlar\toldir.py" --ega-ismi "<ISM>" -
 
 Gemini kaliti bo'lmasa `--gemini` ni yozma. Natijada har qator "ok" yoki "yozildi" bo'lishi kerak, oxirida `TAYYOR`. Biror vazifa "XATO" bersa, xato matnini o'qib tuzat va qayta ishga tushir (skriptni qayta ishlatish xavfsiz).
 
+Skript "`~/jarvis` allaqachon bor va uni bu paket o'rnatmagan" desa, TO'XTA va ustaga ayt: bu kompda boshqa yordamchi ishlayotgan bo'lishi mumkin. `--majburiy` ni faqat usta aniq aytsa qo'sh. "`settings.json` o'qilmadi" desa, o'sha faylni ustaga ko'rsat, o'zing qayta yozma.
+
 Skript nima qiladi: `~/jarvis` (mashina) va `~/brain` (miya) papkalarini yaratadi, tokenni `~/jarvis/tg/.env` ga, egasining ID sini `~/jarvis/tg/access.json` ga yozadi (bot faqat egasiga javob beradi), Task Scheduler'da 4 ta vazifa ochadi.
 
 ## 7. Jarvisni ishga tushir

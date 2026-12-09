@@ -398,7 +398,7 @@ def transkript_dum(path, n=524288):
 def oxirgi_javob(inp):
     """Shu turndagi oxirgi javob: avval Telegram reply matni, bo'lmasa oxirgi matn bloki."""
     tayyor = inp.get("last_assistant_message")
-    if isinstance(tayyor, str) and tayyor.strip():
+    if isinstance(tayyor, str) and tayyor.strip() and not re.search(r"hit your .{0,20}limit|usage limit", tayyor, re.I):
         return tayyor
     reply, matn = None, None
     for d in reversed(transkript_dum(inp.get("transcript_path") or "")):
@@ -411,6 +411,10 @@ def oxirgi_javob(inp):
                 break
             continue
         if rol != "assistant" or not isinstance(c, list):
+            continue
+        # Limit yoki API xatosi ham assistant matni bo'lib yoziladi ("You've hit your limit...").
+        # U javob emas: natija sifatida olinsa, bajarilmagan ish "bajarildi" bo'lib qoladi.
+        if d.get("apiError") or d.get("isApiErrorMessage") or d.get("error"):
             continue
         for b in reversed(c):
             if not isinstance(b, dict):
@@ -1015,8 +1019,9 @@ if __name__ == "__main__":
         inp = hook_kirish()
         out = HOOK[cmd](inp) or ""
         if cmd == "session-start" and out:
-            kontekst = ("JURNAL: sessiya %s. Vazifa tugagach: python \"%s\" natija <ZAPROS_ID> \"<natija>\". "
-                        "\"Buni qilganmidik?\" savolida: python \"%s\" qidir <so'z>." % (out, SKRIPT, SKRIPT))
+            py = sys.executable or "python"
+            kontekst = ("JURNAL: sessiya %s. Vazifa tugagach: \"%s\" \"%s\" natija <ZAPROS_ID> \"<natija>\". "
+                        "\"Buni qilganmidik?\" savolida: \"%s\" \"%s\" qidir <so'z>." % (out, py, SKRIPT, py, SKRIPT))
             try:
                 esl = eslatma_matni(out)
             except Exception:

@@ -25,11 +25,11 @@ Shu to'rt papkadan tashqarida yangi papka ochma, kerak bo'lsa ularning ichida oc
 
 Har so'rov, har o'zgargan fayl o'zi yoziladi. Ish tugagach natijani bir qatorda o'zing yozasan:
 
-`python "{{BRAIN}}\1-tizim\jurnal\jurnal.py" natija <ZAPROS_ID> "<nima qilindi>"`
+`"{{PYTHON}}" "{{BRAIN}}\1-tizim\jurnal\jurnal.py" natija <ZAPROS_ID> "<nima qilindi>"`
 
 ZAPROS_ID har so'rovda kontekstga keladi. Yozmay qolsang, tizim oxirgi javobingdan qisqa natijani o'zi oladi (🤖 belgisi bilan), lekin o'zing yozganing aniqroq: nima o'zgargani, qayerga yozilgani.
 
-- "Buni qilganmidik?", "qachon gaplashgandik?" kabi savolga: `python "{{BRAIN}}\1-tizim\jurnal\jurnal.py" qidir <so'z>`.
-- Biror ish yoki loyihaning holati o'zgarsa: `python "{{BRAIN}}\1-tizim\jurnal\jurnal.py" holat <mavzu> "<hozirgi holat>"`.
+- "Buni qilganmidik?", "qachon gaplashgandik?" kabi savolga: `"{{PYTHON}}" "{{BRAIN}}\1-tizim\jurnal\jurnal.py" qidir <so'z>`.
+- Biror ish yoki loyihaning holati o'zgarsa: `"{{PYTHON}}" "{{BRAIN}}\1-tizim\jurnal\jurnal.py" holat <mavzu> "<hozirgi holat>"`.
 - Sessiya boshida "TUGALLANMAGAN ISHLAR" ro'yxati kelsa, egasiga birinchi javobingda qisqa eslat: "O'tgan safar X ni tugatmagan edik, davom ettiraymi?"
 - Egasining doimiy ishlari (mijoz, loyiha nomi) aniq bo'lsa, `1-tizim/jurnal/mavzular.json` ga mavzu qilib qo'sh. Shunda qidiruv aniqroq bo'ladi.
