@@ -1,0 +1,16 @@
+# Sirlar va shaxsiy ma'lumot hech qachon repoga kirmaydi
+.env
+*.env
+!.env.example
+tg/
+*.log
+*.pid
+.started
+*.ogg
+*.wav
+*.mp3
+__pycache__/
+*.pyc
+.holat/
+# Sinov paytida yaratiladigan nusxalar
+_sinov/
