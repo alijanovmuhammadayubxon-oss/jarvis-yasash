@@ -1,3 +1,7 @@
+---
+tur: qoida
+yangilangan: {{SANA}}
+---
 # Uslub — {{EGA_ISMI}} bilan qanday gaplashaman
 
 > Tanishuv intervyusida to'ldiriladi, keyin egasi har tuzatganda yangilanadi.

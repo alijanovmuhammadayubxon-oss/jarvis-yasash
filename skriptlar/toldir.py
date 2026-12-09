@@ -36,6 +36,12 @@ JARVIS_MAXSUS = {"sozlama.json", "settings.json", "JARVIS.md"}
 # ~/brain dagi, yangilashda ham almashtiriladigan kod fayllari
 BRAIN_KOD = {os.path.join("1-tizim", "jurnal", "jurnal.py")}
 VAZIFALAR = ["JarvisStart", "JarvisWatch", "JarvisBrifing", "JarvisHisobot"]
+# repodagi prompt -> ~/jarvis dagi to'ldirilgan nusxa
+RENDER = {
+    os.path.join("intervyu", "intervyu.md"): "intervyu.md",
+    os.path.join("promptlar", "brifing.md"): "brifing-prompt.md",
+    os.path.join("promptlar", "hisobot.md"): "hisobot-prompt.md",
+}
 
 
 def oqi(path):
@@ -160,6 +166,7 @@ def main():
         s["ornatilgan"] = bugun
     s["versiya"] = versiya
     s["repo"] = REPO
+    s["python"] = sys.executable  # vazifalar shu Python bilan ishlaydi (Store shimi emas)
     if a.ega_ismi:
         s["ega_ismi"] = a.ega_ismi
     if a.ega_id:
@@ -196,7 +203,12 @@ def main():
         yoz(os.path.join(J, nom), matn, bom=nom.endswith(".ps1"))
         n += 1
     yoz(os.path.join(J, "JARVIS.md"), toldir(oqi(os.path.join(SH_J, "JARVIS.md")), q))
-    print("~/jarvis: %d ta kod fayli + JARVIS.md" % n)
+    # Sessiyalar to'g'ridan-to'g'ri o'qiydigan promptlar: {{...}} shu yerda to'ldiriladi,
+    # repodagi nusxa xom qoladi (repodan o'qilsa yo'llar bo'sh {{BRAIN}} bo'lib qolardi).
+    for manba, nom in RENDER.items():
+        yoz(os.path.join(J, nom), toldir(oqi(os.path.join(REPO, manba)), q))
+    os.makedirs(os.path.join(J, "tg-yoq"), exist_ok=True)
+    print("~/jarvis: %d ta kod fayli + JARVIS.md + %d ta prompt" % (n, len(RENDER)))
 
     # ---- settings.json (model saqlanadi)
     st_f = os.path.join(J, "settings.json")
@@ -243,6 +255,19 @@ def main():
                 yoz(maqsad, toldir(oqi(manba), q))
                 yangi += 1
     print("~/brain: %d ta yangi fayl, %d ta kod yangilandi, qolgani saqlandi" % (yangi, kod))
+
+    # Obsidian: ~/brain vault bo'lib ochiladi. Sozlama faqat birinchi marta yoziladi,
+    # keyin egasi Obsidian'da nimani o'zgartirsa o'zida qoladi.
+    obs = os.path.join(B, ".obsidian", "app.json")
+    if not os.path.exists(obs):
+        wjson(obs, {
+            "alwaysUpdateLinks": True,       # fayl ko'chsa havolalar o'zi yangilanadi
+            "newLinkFormat": "shortest",     # [[fayl-nomi]], yo'lsiz
+            "useMarkdownLinks": False,
+            "attachmentFolderPath": "./fayllar",
+            "userIgnoreFilters": ["1-tizim/jurnal/"],
+        })
+        print("Obsidian sozlamasi: yozildi (~/brain/.obsidian)")
 
     # ---- global sozlama: telegram plagini faqat Jarvis sessiyasida (us yuqorida tekshirilgan)
     us.setdefault("enabledPlugins", {})[PLAGIN] = False

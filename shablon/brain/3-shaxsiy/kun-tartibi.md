@@ -1,3 +1,7 @@
+---
+tur: profil
+yangilangan: {{SANA}}
+---
 # Kun tartibi
 
 > Intervyuda to'ldiriladi. Brifing va eslatmalar shu tartibga qarab beriladi.

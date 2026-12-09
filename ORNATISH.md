@@ -1,6 +1,6 @@
 # ORNATISH — mijoz kompidagi Claude uchun yo'riqnoma
 
-Sen hozir shu kompyuterga shaxsiy yordamchi (Jarvis) o'rnatyapsan. Yoningda o'rnatuvchi (usta) o'tiribdi. Jarvisning egasi esa boshqa odam: kompyuter egasi, u bilan Telegram orqali gaplashadi.
+Sen hozir shu kompyuterga shaxsiy yordamchi (Jarvis) o'rnatyapsan. Yoningda o'rnatuvchi (usta) o'tiribdi. Jarvisning egasi esa boshqa odam: kompyuter egasi. Jarvis u bilan Telegram orqali gaplashadi, birinchi tanishuv esa shu kompyuterda, terminalda o'tadi (10-bosqich).
 
 ## Qoidalar
 
@@ -22,15 +22,32 @@ Beshalasi versiya chiqarishi kerak. Biror dastur yo'q bo'lsa, to'xta va ustaga a
 
 `python` Microsoft Store oynasini ochsa yoki topilmasa, Python haqiqatan o'rnatilmagan: ustaga ayt.
 
-## 2. Telegram plaginini o'rnat
+Ikkita dastur ixtiyoriy, yo'q bo'lsa to'xtama, faqat ustaga ayt:
+
+```powershell
+ffmpeg -version | Select-Object -First 1
+Test-Path "$env:LOCALAPPDATA\Programs\Obsidian\Obsidian.exe"
+```
+
+- ffmpeg yo'q: ovozli javob ovozli xabar emas, fayl bo'lib boradi. O'rnatish: `winget install --id Gyan.FFmpeg -e`.
+- Obsidian yo'q (`False`): egasi miyasini ko'ra olmaydi, Jarvis baribir ishlaydi. O'rnatish: `winget install --id Obsidian.Obsidian -e`.
+
+## 2. Plaginlarni o'rnat
 
 ```powershell
 claude plugin install telegram@claude-plugins-official
+claude plugin install claude-code-setup@claude-plugins-official
+claude plugin marketplace add obsidianmd/obsidian-skills
+claude plugin install obsidian@obsidian-skills
 ```
 
-"marketplace topilmadi" degan xato chiqsa, avval `claude plugin marketplace add anthropics/claude-plugins-official`, keyin o'rnatishni takrorla. Tekshir: `claude plugin list` ro'yxatida `telegram` bo'lsin.
+- `telegram` — Jarvis egasi bilan Telegramda gaplashadi.
+- `claude-code-setup` — Anthropic'ning rasmiy skilli, 7-bosqichda ishlatiladi.
+- `obsidian` — Obsidian'ning rasmiy skillari: Jarvis miyani Obsidian formatida (havola, xususiyat) yozadi.
 
-Plagin global yoqiq qolishi mumkin, 6-bosqichdagi skript uni o'zi o'chiradi. U faqat Jarvis sessiyasida yoqiladi.
+"marketplace topilmadi" degan xato chiqsa, avval `claude plugin marketplace add anthropics/claude-plugins-official`, keyin o'rnatishni takrorla. Tekshir: `claude plugin list` ro'yxatida uchalasi bo'lsin.
+
+Telegram plagini global yoqiq qolishi mumkin, 6-bosqichdagi skript uni o'zi o'chiradi. U faqat Jarvis sessiyasida yoqiladi.
 
 ## 3. Telegram bot
 
@@ -76,7 +93,27 @@ Skript "`~/jarvis` allaqachon bor va uni bu paket o'rnatmagan" desa, TO'XTA va u
 
 Skript nima qiladi: `~/jarvis` (mashina) va `~/brain` (miya) papkalarini yaratadi, tokenni `~/jarvis/tg/.env` ga, egasining ID sini `~/jarvis/tg/access.json` ga yozadi (bot faqat egasiga javob beradi), Task Scheduler'da 4 ta vazifa ochadi.
 
-## 7. Jarvisni ishga tushir
+## 7. Obsidian va claude-code-setup
+
+**Obsidian.** Miya (`~/brain`) Obsidian'da ochiladi: egasi o'z miyasini ko'radi, Jarvis esa obsidian plagini orqali fayllarni Obsidian formatida yozadi. Ustaga ayt:
+
+> Obsidian'ni oching, "Open folder as vault" ni bosing va `C:\Users\<foydalanuvchi>\brain` papkasini tanlang. "Bosh sahifa" faylini oching: miya xaritasi shu.
+
+Obsidian o'rnatilmagan bo'lsa, bu qadamni o'tkazib yubor va yakunda ustaga eslat. Jarvis Obsidian'siz ham ishlaydi: miya oddiy fayllar.
+
+**claude-code-setup.** Bu Anthropic'ning rasmiy skilli: o'rnatilgan tizimni tahlil qilib, qo'shimcha avtomatlashtirish tavsiya qiladi (hook, skill, MCP server, subagent). U faqat o'qiydi va tavsiya beradi, o'zi hech narsa o'rnatmaydi.
+
+`claude-automation-recommender` skillini ishga tushir: `~/jarvis` va `~/brain` ni tahlil qilsin. Skill shu sessiyada ko'rinmasa (plagin hozir o'rnatildi), yangi sessiyada ishga tushir:
+
+```powershell
+$env:TELEGRAM_STATE_DIR = "$env:USERPROFILE\jarvis\tg-yoq"
+cd "$env:USERPROFILE\brain"
+claude -p "claude-automation-recommender skilli bilan shu papkani va $env:USERPROFILE\jarvis ni tahlil qil. Bu shaxsiy yordamchi: Telegram orqali 24/7 ishlaydi, miyasi shu papkada. Eng foydali 3-5 tavsiyani o'zbekcha, qisqa yoz." --no-session-persistence
+```
+
+Natijani ustaga ko'rsat: har tavsiya bitta qator, nima beradi. Usta tanlaganini qo'lla, qolganini qo'llama. Telegram plaginiga va `~/jarvis/settings.json` dagi hooklarga tegadigan tavsiyani qo'llama: ular 24/7 ishni buzishi mumkin.
+
+## 8. Jarvisni ishga tushir
 
 ```powershell
 schtasks /Run /TN JarvisWatch
@@ -100,22 +137,42 @@ Bo'lmasa, sababini qidir:
 - oyna ichida claude savol kutib turgan bo'lishi mumkin: ustadan oynaga qarashni so'ra;
 - `claude` ga mijoz akkaunti bilan kirilganmi (`claude` oynasida login so'ralmayaptimi).
 
-## 8. Egasiga birinchi xabar
+## 9. Telegramni sinash
 
 ```powershell
 python "$env:USERPROFILE\jarvis-yasash\skriptlar\toldir.py" --salom
 ```
 
-Ustaga ayt: "Egasining Telegramiga Jarvisdan xabar bordi. Egasi 'ha' deb yozsin." Egasi yozgach, 1-2 daqiqada Jarvis javob berishi kerak: bu ham Telegram, ham butun tizim ishlayotganining isboti.
+Ustaga ayt: "Egasining Telegramiga Jarvisdan sinov xabari bordi. Egasi istalgan so'z yozsin." Egasi yozgach, 1-2 daqiqada Jarvis javob berishi kerak: bu ham Telegram, ham butun tizim ishlayotganining isboti.
 
-Javob kelmasa: 7-bosqichdagi tekshiruvni qaytar, `~/jarvis/watch.log` ni ham ko'r.
+Javob kelmasa: 8-bosqichdagi tekshiruvni qaytar, `~/jarvis/watch.log` ni ham ko'r.
 
-## 9. Yakun
+## 10. Tanishuv (terminalda)
+
+Tanishuv Telegramda emas, shu kompyuterda, alohida oynada o'tadi. Ustaga ayt:
+
+> Endi Jarvis egasi bilan tanishadi: 45-60 daqiqa, bir o'tirishda. Egasini kompyuter oldiga chaqiring. U o'zi yozadi yoki siz uning gapini yozib berasiz.
+
+Usta tayyor desa, oynani och:
+
+```powershell
+Start-Process powershell -ArgumentList '-NoExit', '-ExecutionPolicy', 'Bypass', '-File', "$env:USERPROFILE\jarvis\tanishuv.ps1"
+```
+
+Yangi oynada Jarvis o'zi boshlaydi. Birinchi marta claude papkaga ishonch so'rasa, usta tasdiqlaydi. Jarvis python buyruqlarini ishga tushirishdan oldin ruxsat so'raydi: usta "ha" bosadi.
+
+Tanishuv davomida sen kutasan. Oyna yopilib qolsa yoki uzilsa, shu buyruqni qayta ishga tushir: tanishuv qolgan joyidan davom etadi.
+
+Usta "tugadi" desa, tekshir: `~/jarvis/sozlama.json` da `intervyu.tugadi` true, `~/brain/2-ish/muammolar.md` to'ldirilgan, egasining Telegramiga "tanishdik" xabari kelgan. Biror narsa yetishmasa, ustaga ayt.
+
+## 11. Yakun
 
 Ustaga qisqa xulosa ber:
 
-- Bot nomi va egasi (ism, username).
+- Bot nomi va egasi (ism, username). Tanishuvda yangi ism qo'yilgan bo'lsa, o'shani ayt.
 - Model: Sonnet. Egasi Telegramda `/model opus` deb almashtira oladi.
-- Ovoz: Gemini kaliti bor yoki yo'q.
-- Kompyuter yoqilib, akkauntga kirilishi bilan Jarvis o'zi ishga tushadi. Oynani yopmaslik kerak.
-- Tanishuv intervyusini egasi Telegramda Jarvis bilan o'zi o'tkazadi (10-15 daqiqa).
+- Ovoz: Gemini kaliti bor yoki yo'q. Yo'q bo'lsa, egasi keyin Telegramda kalit yuborsa, Jarvis o'zi ulaydi (`docs/ovoz.md`).
+- Ertalabki xabar soati (tanishuvda aytilgan), kechki hisobot yoqiq yoki o'chiq.
+- Obsidian: miya ochildimi.
+- claude-code-setup: qaysi tavsiya qo'llandi.
+- Kompyuter yoqilib, akkauntga kirilishi bilan Jarvis o'zi ishga tushadi. Jarvis oynasini yopmaslik kerak.

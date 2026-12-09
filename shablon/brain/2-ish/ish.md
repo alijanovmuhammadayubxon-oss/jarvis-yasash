@@ -1,3 +1,7 @@
+---
+tur: profil
+yangilangan: {{SANA}}
+---
 # Ish — {{EGA_ISMI}}
 
 > Kasbi yoki biznesi. Intervyuda to'ldiriladi.

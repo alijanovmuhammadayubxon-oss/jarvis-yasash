@@ -1,3 +1,7 @@
+---
+tur: royxat
+yangilangan: {{SANA}}
+---
 # Odamlar
 
 > Egasining ishidagi va hayotidagi muhim odamlar. Har biri: ismi, kimligi, nimasi muhim.

@@ -6,7 +6,8 @@
   "ega_id": "{{EGA_ID}}",
   "til": "uz",
   "brifing_vaqti": "08:00",
+  "tinch_vaqt": "",
   "hisobot": { "yoqiq": false, "vaqt": "21:00" },
-  "intervyu": { "tugadi": false, "bosqich": 0 },
+  "intervyu": { "tugadi": false, "blok": 0, "savol": 0 },
   "tugmali_tasdiq": false
 }

@@ -4,9 +4,10 @@ Bu papkada {{EGA_ISMI}} va uning ishlari haqida bilganlaring turadi. Har sessiya
 
 ## Nima qayerda
 
-- `1-tizim/` — o'zing qanday ishlaysan: `uslub.md` (egasi bilan qanday gaplashasan, nima qilmaysan), `jurnal/` (ish daftari, o'zi yoziladi).
-- `2-ish/` — egasining ishi: `ish.md` (kasbi yoki biznesi), `vazifalar.md`, `kuzatuv.md` (nimani kuzatib borasan), `odamlar.md`.
-- `3-shaxsiy/` — egasining o'zi: `men-haqimda.md`, `maqsadlar.md`, `kun-tartibi.md`.
+- `bosh-sahifa.md` — miya xaritasi, hamma asosiy faylga havola.
+- `1-tizim/` — o'zing qanday ishlaysan: `uslub.md` (egasi bilan qanday gaplashasan), `tartib.md` (miyani qanday saqlaysan), `jurnal/` (ish daftari, o'zi yoziladi), `intervyu-javoblar.md` (tanishuvning xom javoblari).
+- `2-ish/` — egasining ishi: `ish.md`, `muammolar.md` (og'riqli nuqtalari), `vazifalar.md`, `kuzatuv.md`, `odamlar.md`.
+- `3-shaxsiy/` — egasining o'zi: `men-haqimda.md`, `maqsadlar.md`, `kun-tartibi.md`, `maxfiy.md`.
 - `9-arxiv/` — eskirgan yoki "o'chir" deyilgan narsalar. Bu yerga tushgan narsa yo'qolmaydi.
 
 Shu to'rt papkadan tashqarida yangi papka ochma, kerak bo'lsa ularning ichida och.
@@ -20,6 +21,15 @@ Shu to'rt papkadan tashqarida yangi papka ochma, kerak bo'lsa ularning ichida oc
 5. **Sana** doim YYYY-MM-DD ko'rinishida.
 6. **Pul, kelishuv, egasi nomidan boshqa odamga yozish** faqat egasi aniq aytganda. Matnni avval egasiga ko'rsat.
 7. **Gaplashish** `1-tizim/uslub.md` bo'yicha. U hali bo'sh bo'lsa: qisqa, aniq, hurmat bilan.
+8. **Egasining og'rig'ini yodda tut.** `2-ish/muammolar.md` dagi og'riqlar sening asosiy ishing: imkon bo'lsa, ularni yengillatadigan narsani o'zing taklif qil.
+
+## Miya tartibi (to'liq: `1-tizim/tartib.md`, fayl yozishdan oldin o'qi)
+
+- Yozishdan oldin qidir: mavzu bo'yicha fayl bor bo'lsa, o'shanga qo'sh. Bir narsa ikki joyda yozilmaydi.
+- Fayl nomi: kichik harf, lotin, chiziqcha bilan (`akmal-karimov.md`).
+- Har fayl boshida `tur` va `yangilangan` xususiyatlari, keyin sarlavha va 1-2 qatorlik xulosa.
+- Odam, mijoz, loyiha `[[havola]]` bilan. Yetim fayl bo'lmasin: har yangi fayl ro'yxatdan yoki `bosh-sahifa.md` dan havola oladi.
+- Sog'liq, oila, daromad, qarz faqat `3-shaxsiy/maxfiy.md` da. U ertalabki xabar va hisobotga kirmaydi.
 
 ## Jurnal
 
