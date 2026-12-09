@@ -1,0 +1,36 @@
+{
+  "model": "sonnet",
+  "enabledPlugins": {
+    "telegram@claude-plugins-official": true
+  },
+  "permissions": {
+    "defaultMode": "bypassPermissions"
+  },
+  "skipDangerousModePermissionPrompt": true,
+  "env": {
+    "PYTHONUTF8": "1",
+    "PYTHONIOENCODING": "utf-8"
+  },
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [ { "type": "command", "command": "\"{{PYTHON}}\" \"{{JURNAL}}\" session-start", "timeout": 15 } ] }
+    ],
+    "UserPromptSubmit": [
+      { "hooks": [ { "type": "command", "command": "\"{{PYTHON}}\" \"{{JURNAL}}\" prompt", "timeout": 10 } ] }
+    ],
+    "PreToolUse": [
+      { "matcher": "Bash|PowerShell|mcp__plugin_telegram_telegram__reply",
+        "hooks": [ { "type": "command", "command": "\"{{PYTHON}}\" \"{{JARVIS}}\\tasdiq.py\"", "timeout": 10 } ] }
+    ],
+    "PostToolUse": [
+      { "matcher": "Write|Edit|NotebookEdit",
+        "hooks": [ { "type": "command", "command": "\"{{PYTHON}}\" \"{{JURNAL}}\" file", "timeout": 10, "async": true } ] }
+    ],
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "\"{{PYTHON}}\" \"{{JURNAL}}\" stop", "timeout": 15 } ] }
+    ],
+    "SessionEnd": [
+      { "hooks": [ { "type": "command", "command": "\"{{PYTHON}}\" \"{{JURNAL}}\" session-end", "timeout": 15 } ] }
+    ]
+  }
+}

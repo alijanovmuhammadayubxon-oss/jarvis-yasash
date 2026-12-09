@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-16"?>
+<!-- Kechqurun "bugun nima qildik" hisoboti. Standart O'CHIQ: egasi intervyuda yoqsa yoqiladi. -->
+<Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+  <RegistrationInfo>
+    <Description>Jarvis: kunlik hisobot</Description>
+    <URI>\JarvisHisobot</URI>
+  </RegistrationInfo>
+  <Principals>
+    <Principal id="Author">
+      <UserId>{{USER_SID}}</UserId>
+      <LogonType>InteractiveToken</LogonType>
+      <RunLevel>LeastPrivilege</RunLevel>
+    </Principal>
+  </Principals>
+  <Settings>
+    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>
+    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>
+    <ExecutionTimeLimit>PT30M</ExecutionTimeLimit>
+    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
+    <StartWhenAvailable>false</StartWhenAvailable>
+    <Enabled>{{HISOBOT_YOQIQ}}</Enabled>
+  </Settings>
+  <Triggers>
+    <CalendarTrigger>
+      <StartBoundary>{{HISOBOT_BOSHI}}</StartBoundary>
+      <ScheduleByDay>
+        <DaysInterval>1</DaysInterval>
+      </ScheduleByDay>
+    </CalendarTrigger>
+  </Triggers>
+  <Actions Context="Author">
+    <Exec>
+      <Command>C:\Windows\System32\conhost.exe</Command>
+      <Arguments>--headless powershell.exe -NoProfile -ExecutionPolicy Bypass -File "{{JARVIS}}\hisobot.ps1"</Arguments>
+    </Exec>
+  </Actions>
+</Task>

@@ -1,0 +1,12 @@
+{
+  "versiya": "{{VERSIYA}}",
+  "ornatilgan": "{{SANA}}",
+  "ism": "Jarvis",
+  "ega_ismi": "{{EGA_ISMI}}",
+  "ega_id": "{{EGA_ID}}",
+  "til": "uz",
+  "brifing_vaqti": "08:00",
+  "hisobot": { "yoqiq": false, "vaqt": "21:00" },
+  "intervyu": { "tugadi": false, "bosqich": 0 },
+  "tugmali_tasdiq": false
+}
