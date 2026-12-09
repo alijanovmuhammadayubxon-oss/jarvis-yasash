@@ -1,0 +1,8 @@
+{
+  "_izoh": "So'rovlarni mavzuga ajratadigan lug'at. soz = matnda uchrasa (+3), papka = ish papkasida uchrasa (+2). Egasining doimiy ishlari (mijoz nomi, loyiha) aniq bo'lganda Jarvis shu yerga yangi mavzu qo'shadi.",
+  "pul": { "soz": ["pul", "tolov", "narx", "xarajat", "daromad", "kassa", "qarz", "oylik", "деньги", "оплата", "расход", "долг"] },
+  "mijozlar": { "soz": ["mijoz", "klient", "buyurtma", "zakaz", "клиент", "заказ"] },
+  "vazifalar": { "soz": ["vazifa", "reja", "eslatma", "eslat", "deadline", "uchrashuv", "задача", "напомни", "встреча"] },
+  "kontent": { "soz": ["post", "reels", "kontent", "instagram", "telegram kanal", "video", "пост", "контент"] },
+  "jarvis": { "soz": ["model", "sozlama", "brifing", "hisobot", "ovozli javob", "настройка", "брифинг"], "papka": ["jarvis"] }
+}
