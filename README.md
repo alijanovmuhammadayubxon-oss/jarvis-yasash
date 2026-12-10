@@ -58,7 +58,7 @@ Egasining Telegramiga sinov xabari keladi, u istalgan so'z yozadi, Jarvis javob 
 
 ## 5. Tanishuv (terminalda)
 
-Claude alohida oyna ochadi va egasi bilan tanishuvni boshlaydi: 7 blok, 38 savol, eng muhimi og'riqli nuqtalar. 45-60 daqiqa, bir o'tirishda. Egasi o'zi yozadi yoki siz uning gapini yozib berasiz (terminalda ovoz yo'q). Uzilsa, oynani qayta ochsa qolgan joyidan davom etadi.
+Claude alohida oyna ochadi va egasi bilan tanishuvni boshlaydi: 9 guruh, 41 savol, eng muhimi og'riqli nuqtalar. Savollar bittalab emas, guruh-guruh beriladi: bir xabarda bir bo'limning hamma savoli, egasi ketma-ket javob beradi. 45-60 daqiqa, bir o'tirishda. Egasi o'zi yozadi yoki siz uning gapini yozib berasiz (terminalda ovoz yo'q). Uzilsa, oynani qayta ochsa qolgan joyidan davom etadi.
 
 Oxirida Jarvis egasini xulosa qiladi, 3 ta aniq ish taklif qiladi va Telegramga "tanishdik" xabarini yuboradi.
 

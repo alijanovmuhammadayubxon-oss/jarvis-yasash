@@ -151,7 +151,7 @@ Javob kelmasa: 8-bosqichdagi tekshiruvni qaytar, `~/jarvis/watch.log` ni ham ko'
 
 Tanishuv Telegramda emas, shu kompyuterda, alohida oynada o'tadi. Ustaga ayt:
 
-> Endi Jarvis egasi bilan tanishadi: 45-60 daqiqa, bir o'tirishda. Egasini kompyuter oldiga chaqiring. U o'zi yozadi yoki siz uning gapini yozib berasiz.
+> Endi Jarvis egasi bilan tanishadi: 45-60 daqiqa, bir o'tirishda. Savollar guruh-guruh keladi, har xabarda bir bo'limning savollari. Egasini kompyuter oldiga chaqiring. U o'zi yozadi yoki siz uning gapini yozib berasiz.
 
 Usta tayyor desa, oynani och:
 
